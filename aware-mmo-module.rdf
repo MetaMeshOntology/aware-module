@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:dcterms="http://purl.org/dc/terms/"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:sosa="http://www.w3.org/ns/sosa/"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:obo="http://purl.obolibrary.org/obo/"
+    xmlns:mmo="http://purl.org/mit/mmo">
+
+    <!-- Metadata block describing the AWARE ontology module and its publication details. -->    
+    <!-- Contains versioning, licensing, authorship and rights declarations. -->
+    <owl:Ontology rdf:about="http://purl.org/mit/mmo/modules/aware">
+        <obo:iaoIAO_0000115 rdf:resource="http://purl.obolibrary.org/obo/iao.owl"/>
+        <dc:title>AWARE Ontology Module for Meta Mesh Ontology</dc:title>
+        <dcterms:title>AWARE Ontology Module for Meta Mesh Ontology</dcterms:title>
+        <dcterms:contributor>Dr. Rogério Blitz</dcterms:contributor>
+        <dcterms:creator rdf:resource="https://orcid.org/0000-0002-4505-4593"/>
+        <dcterms:created>2025-06-27</dcterms:created>
+        <dcterms:modified>2025-09-13</dcterms:modified>
+        <dcterms:hasVersion>0.1.0</dcterms:hasVersion>
+        <dcterms:isVersionOf rdf:resource="http://purl.org/mit/mmo/modules/aware"/>
+        <!--<dcterms:issued>2025-XX-XX</dcterms:issued>-->
+        <dcterms:license rdf:resource="https://opensource.org/licenses/MIT"/>
+        <dcterms:publisher>Dr. Rogério Blitz</dcterms:publisher>
+        <dcterms:rights>This work is licensed under the MIT License.</dcterms:rights>
+        <dcterms:rightsHolder>Dr. Rogério Blitz</dcterms:rightsHolder>
+        <rdfs:label>AWARE Ontology Module</rdfs:label>
+        <rdfs:comment>
+            This module integrates selected concepts from the AWARE ontology into the Meta Mesh Ontology.
+            It supports reasoning-compatible classification while preserving original semantic context.
+        </rdfs:comment>
+        <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.1.0</owl:versionInfo>
+        <skos:changeNote rdf:resource="https://www.w3.org/2009/08/skos-reference/skos.html"/>
+    </owl:Ontology>
+
+    <!-- http://xmlns.com/foaf/0.1/person -->
+    <foaf:Person rdf:about="https://orcid.org/0000-0002-4505-4593">
+        <foaf:name>Dr. Rogério Blitz</foaf:name>
+    </foaf:Person>
+
+    <!-- Declares the AWARE integration as a formal MMO ontology module. -->
+    <!-- Enables modular reuse and refinement of ToDo concepts. -->
+    <mmo:OntologyModule rdf:about="http://purl.org/mit/mmo/modules/aware">
+        <rdfs:label>AWARE Framework Integration Module</rdfs:label>
+        <mmo:hasDomain>Digital Behavior and Context Awareness</mmo:hasDomain>
+        <mmo:isBFOCompliant xsd:datatype="xsd:boolean">true</mmo:isBFOCompliant>
+        <mmo:scope>specific</mmo:scope>
+        <mmo:useCase>Integration of AWARE concepts into the MMO</mmo:useCase>
+        <mmo:definesClass rdf:resource="http://purl.org/mit/mmo/modules/aware#screen"/>
+        <mmo:definesClass rdf:resource="http://purl.org/mit/mmo/modules/aware#linear-accelerometer"/>
+        <mmo:definesClass rdf:resource="http://purl.org/mit/mmo/modules/aware#keyboard"/>
+        <mmo:definesClass rdf:resource="http://purl.org/mit/mmo/modules/aware#communication"/>
+        <mmo:definesClass rdf:resource="http://purl.org/mit/mmo/modules/aware#locations"/>
+    </mmo:OntologyModule>
+
+    <!-- Represents digital screen usage during night hours. -->
+    <!-- Supports modeling of sleep-related digital behaviors. -->
+    <owl:Class rdf:about="http://purl.org/mit/mmo/modules/aware#screen">
+        <rdfs:label>Night-time screen activity</rdfs:label>
+        <rdfs:comment>Digital screen usage patterns during night hours, as recorded by AWARE Framework sensors.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:seeAlso>https://awareframework.com/screen/</rdfs:seeAlso>
+        <mmo:isConstantRefinementOf rdf:resource="http://purl.org/mit/mmo/cdf/TechnicalProcess"/>
+        <mmo:isPartOfModule rdf:resource="http://purl.org/mit/mmo/modules/aware"/>
+        <mmo:hasSource>AWARE</mmo:hasSource>
+        <dcterms:source>AWARE Concept com.aware.provider.screen</dcterms:source> 
+    </owl:Class>
+
+    <!-- Captures movement patterns indicating daily rhythms. -->
+    <!-- Based on linear accelerometer sensor data streams. -->
+    <owl:Class rdf:about="http://purl.org/mit/mmo/modules/aware#linear-accelerometer">
+        <rdfs:label>Circadian activity pattern</rdfs:label>
+        <rdfs:comment>Physical activity rhythms detected by accelerometer sensors, indicating circadian behavioral patterns.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:seeAlso>https://awareframework.com/linear-accelerometer/</rdfs:seeAlso>
+        <mmo:isConstantRefinementOf rdf:resource="http://purl.org/mit/mmo/cdf/NaturalProcess"/>
+        <mmo:isMappedTo rdf:resource="http://purl.obolibrary.org/obo/GO_0022410"/>
+        <mmo:isPartOfModule rdf:resource="http://purl.org/mit/mmo/modules/aware"/>
+        <mmo:hasSource>AWARE</mmo:hasSource>
+        <dcterms:source>AWARE Concept com.aware.provider.accelerometer.linear</dcterms:source>
+        <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0022410"/>
+    </owl:Class>
+
+    <!-- Represents user typing patterns on digital devices. -->
+    <!-- Enables modeling of interaction and behavioral signals. -->
+    <owl:Class rdf:about="http://purl.org/mit/mmo/modules/aware#keyboard">
+        <rdfs:label>Typing behavior</rdfs:label>
+        <rdfs:comment>Patterns of typing interactions on digital devices, as recorded by the AWARE keyboard plugin.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:seeAlso>https://awareframework.com/keyboard/</rdfs:seeAlso>
+        <mmo:isConstantRefinementOf rdf:resource="http://purl.org/mit/mmo/cdf/TechnicalProcess"/>
+        <mmo:isPartOfModule rdf:resource="http://purl.org/mit/mmo/modules/aware"/>
+        <mmo:hasSource>AWARE</mmo:hasSource>
+        <dcterms:source>AWARE Concept com.aware.provider.keyboard</dcterms:source>
+    </owl:Class>
+
+    <!-- Covers phone call and messaging behavior patterns. -->
+    <!-- Captures communication activity for behavioral modeling. -->
+    <owl:Class rdf:about="http://purl.org/mit/mmo/modules/aware#communication">
+        <rdfs:label>Communication behavior</rdfs:label>
+        <rdfs:comment>Patterns of calls, messages, and related communication activities, as tracked by AWARE Framework sensors.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:seeAlso>https://awareframework.com/communication/</rdfs:seeAlso>
+        <mmo:isConstantRefinementOf rdf:resource="http://purl.org/mit/mmo/cdf/SocialProcess"/>
+        <mmo:isMappedTo rdf:resource="http://purl.obolibrary.org/obo/NBO_0000612"/>
+        <mmo:isPartOfModule rdf:resource="http://purl.org/mit/mmo/modules/aware"/>
+        <mmo:hasSource>AWARE</mmo:hasSource>
+        <dcterms:source>AWARE Concept com.aware.provider.communication</dcterms:source>
+        <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/NBO_0000612"/>
+    </owl:Class>
+
+    <!-- Tracks GPS-derived movement and location behaviors. -->
+    <!-- Supports modeling of mobility and spatial activity patterns. -->
+    <owl:Class rdf:about="http://purl.org/mit/mmo/modules/aware#locations">
+        <rdfs:label>GPS-based mobility pattern</rdfs:label>
+        <rdfs:comment>Movement patterns detected via GPS sensors, indicating mobility and location-related behaviors.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:seeAlso>https://awareframework.com/locations/</rdfs:seeAlso>
+        <mmo:isConstantRefinementOf rdf:resource="http://purl.org/mit/mmo/cdf/NaturalProcess"/>
+        <mmo:isPartOfModule rdf:resource="http://purl.org/mit/mmo/modules/aware"/>
+        <mmo:hasSource>AWARE</mmo:hasSource>
+        <dcterms:source>AWARE Concept com.aware.provider.locations</dcterms:source>
+    </owl:Class>
+
+</rdf:RDF>

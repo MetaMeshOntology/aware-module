@@ -6,10 +6,10 @@ The **AWARE Ontology Module** is a domain-specific extension of the [Meta Mesh O
 
 This module provides ontologically grounded classes for the **semantic representation of awareness-related entities and processes**, including but not limited to:
 
-- Recovery trajectories and psychosocial resilience
-- Clinical and therapeutic healing mechanisms
-- Protective relational and environmental factors
-- Psychodynamic and self-regulatory healing responses
+- Cognitive, emotional, and perceptual awareness states
+- Self-regulation and metacognitive monitoring
+- Affective and attentional processes
+- Contextual modulation of consciousness and experience
 
 It supports **interoperable semantic modeling** across domains such as clinical psychology, neuroscience, cognitive science, and mental health informatics.
 
